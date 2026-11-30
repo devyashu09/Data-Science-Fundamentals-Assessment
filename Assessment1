@@ -1,0 +1,103 @@
+
+import java.util.Arrays;
+
+public class DataScienceAssessment {
+
+    // Calculate Mean
+    public static double calculateMean(int[] data) {
+        int sum = 0;
+        for (int num : data) {
+            sum += num;
+        }
+        return (double) sum / data.length;
+    }
+
+    // Calculate Median
+    public static double calculateMedian(int[] data) {
+        int[] sorted = data.clone();
+        Arrays.sort(sorted);
+
+        int n = sorted.length;
+
+        if (n % 2 == 0) {
+            return (sorted[n / 2 - 1] + sorted[n / 2]) / 2.0;
+        }
+
+        return sorted[n / 2];
+    }
+
+    // Calculate Mode
+    public static int calculateMode(int[] data) {
+        int mode = data[0];
+        int maxCount = 0;
+
+        for (int num : data) {
+            int count = 0;
+
+            for (int value : data) {
+                if (value == num) {
+                    count++;
+                }
+            }
+
+            if (count > maxCount) {
+                maxCount = count;
+                mode = num;
+            }
+        }
+
+        return mode;
+    }
+
+    // Calculate Range
+    public static int calculateRange(int[] data) {
+        int min = data[0];
+        int max = data[0];
+
+        for (int num : data) {
+            if (num < min) min = num;
+            if (num > max) max = num;
+        }
+
+        return max - min;
+    }
+
+    // Main Method
+    public static void main(String[] args) {
+
+        // Dataset
+        int[] marks = {2, 4, 4, 6, 9};
+
+        System.out.println("DATA SCIENCE FUNDAMENTALS");
+        System.out.println("-------------------------");
+
+        System.out.println("Dataset: " + Arrays.toString(marks));
+
+        // Statistical calculations
+        System.out.println("Mean: " + calculateMean(marks));
+        System.out.println("Median: " + calculateMedian(marks));
+        System.out.println("Mode: " + calculateMode(marks));
+        System.out.println("Range: " + calculateRange(marks));
+
+        // Conditional statement
+        double average = calculateMean(marks);
+
+        if (average >= 5) {
+            System.out.println("Result: Above average");
+        } else {
+            System.out.println("Result: Below average");
+        }
+
+        // Data types demonstration
+        int age = 21;
+        double percentage = 85.5;
+        String name = "Devansh";
+        boolean passed = true;
+
+        System.out.println("\nDATA TYPES");
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Percentage: " + percentage);
+        System.out.println("Passed: " + passed);
+    }
+}
